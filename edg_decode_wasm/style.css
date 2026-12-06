@@ -1,0 +1,57 @@
+:root {
+    color-scheme: light dark;
+
+    --dark-bg: black;
+    --dark-color: white;
+    --dark-placeholder: silver;
+
+    --light-color: black;
+    --light-bg: white;
+    --light-placeholder: gray;
+}
+body {
+    background-color: light-dark(var(--light-bg), var(--dark-bg));
+    color: light-dark(var(--light-color), var(--dark-color));
+    margin-left: 5em;
+    margin-right: 5em;
+}
+
+.container {
+    display: flex;
+    gap: 1em;
+    height: 60vh;
+    box-sizing: border-box;
+}
+
+textarea {
+    flex: 1;
+    resize: none;
+    /* font-size: 16px; */
+    padding: 1em;
+}
+textarea::placeholder {
+    color: light-dark(var(--light-placeholder), var(--dark-placeholder));
+}
+
+@media (orientation: landscape) {
+    .container {
+        flex-direction: row;
+    }
+}
+
+@media (orientation: portrait) {
+    .container {
+        flex-direction: column;
+    }
+}
+
+button {
+    width: 100%;
+    margin: 1em auto;
+    display: block;
+}
+.error-text-class {
+    color: red;
+    text-align: center;
+    /* display: none; */
+}

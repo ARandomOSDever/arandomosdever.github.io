@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDG CFront Demangler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 align="center">EDG CFront Demangler</h1>
+    <div class="container">
+        <textarea id="input" placeholder="Mangled names go here" spellcheck="false"></textarea>
+        <textarea id="output" placeholder="Demangled names appear here" readonly="true" spellcheck="false"></textarea>
+    </div>
+    <br>
+    <input type="checkbox" name="Skip underscore prefix" id="skip_underscore_prefix"> <span>Skip underscore prefix</span>
+    <p id="error-text" class="error-text-class" align="center" style="display: none;">error: <span class="error-text-class" id="the-actual-error-text">how did we get here?</span></p>
+
+    <hr>
+
+    <p><a href="src.tar.xz">Source code</a> (.tar.xz, 70 KiB compressed; 463 KiB decompressed)</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
