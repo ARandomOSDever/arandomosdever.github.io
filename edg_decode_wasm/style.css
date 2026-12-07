@@ -12,8 +12,6 @@
 body {
     background-color: light-dark(var(--light-bg), var(--dark-bg));
     color: light-dark(var(--light-color), var(--dark-color));
-    margin-left: 5em;
-    margin-right: 5em;
 }
 
 .container {
@@ -26,7 +24,6 @@ body {
 textarea {
     flex: 1;
     resize: none;
-    /* font-size: 16px; */
     padding: 1em;
 }
 textarea::placeholder {
@@ -37,11 +34,19 @@ textarea::placeholder {
     .container {
         flex-direction: row;
     }
+    body {
+        margin-left: 5em;
+        margin-right: 5em;
+    }
 }
 
 @media (orientation: portrait) {
     .container {
         flex-direction: column;
+    }
+    body {
+        margin-left: 1em;
+        margin-right: 1em;
     }
 }
 
@@ -53,5 +58,4 @@ button {
 .error-text-class {
     color: red;
     text-align: center;
-    /* display: none; */
 }
