@@ -42,6 +42,7 @@ function assert(ok) {
  * @returns
  */
 function demangle(exports, mangled) {
+  resetError();
   const input_ptr = exports.alloc(mangled.length)
   if (input_ptr === 0) {
     setError("malloc failed");
@@ -49,7 +50,6 @@ function demangle(exports, mangled) {
   }
 
   {
-
     const mem_view = new Uint8Array(exports.memory.buffer);
     const encoder = new TextEncoder;
 
@@ -77,7 +77,6 @@ function demangle(exports, mangled) {
     const slice = mem_view.subarray(out, end_offset);
     const decoded = decoder.decode(slice);
     return decoded;
-
   }
 }
 
@@ -93,7 +92,8 @@ function clickListener() {
         if (hasNonAscii(input)) {
           setError("input has non ascii characters");
           return;
-        }
+        } else
+          resetError();
 
         const functions = input.split(/[^a-zA-Z0-9_$]+/).filter(Boolean);
 
@@ -106,8 +106,11 @@ function clickListener() {
                   demangled.concat("\n"));
         })
       })
+      .catch((e) => { setError(String.concat("WASM error: ", e)); });
 }
 
-document.getElementById("input").addEventListener("input", () => clickListener());
+document.getElementById("input").addEventListener("input",
+                                                  () => clickListener());
 
-document.getElementById("skip_underscore_prefix").addEventListener("change", () => clickListener());
+document.getElementById("skip_underscore_prefix")
+    .addEventListener("change", () => clickListener());
